@@ -1,0 +1,124 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Who approved this payment? | Miguel Atienza</title><meta name="description" content="An interactive exploration of identity and delegated authority in retail banking."><link rel="stylesheet" href="../../assets/tide.css"></head>
+<body class="ma"><div class="mast"><span>Miguel Atienza</span><svg class="wave" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="180" height="64" viewBox="0 0 180 64">
+<rect width="180" height="64" fill="#103E38"/>
+<circle cx="120" cy="32" r="24" fill="#C6EF91"/>
+<path d="M0 64C60 64 48 10 108 42S159 45 180 31V64Z" fill="#EAF3CD"/>
+<path d="M22 64C91 64 99 28 180 21V64Z" fill="#102F2E"/>
+<g fill="none" stroke="#EAF3CD" stroke-width="1.2">
+<path id="a" d="M60 69C98 57 126 32 185 28"/>
+<path d="M78 70C109 57 141 35 185 35M92 72C119 59 148 42 185 42M109 73C131 62 158 49 185 49M128 73C151 62 170 56 185 56"/></g>
+</svg>
+</div><header><nav aria-label="Main"><a href="../../index.html">Home</a><a href="../../explorations/identity-and-authority/index.html" aria-current="page">Explorations</a><a href="../../about/index.html">About</a></nav><a href="https://www.linkedin.com/in/miguel-atienza">LinkedIn ↗</a></header>
+<main><section class="grid"><div><small>Retail banking &nbsp; / &nbsp; Miguel Atienza</small><h1>Who approved this payment?</h1><p>An AI agent asks a bank to send $5,000 to a contractor. The bank knows the customer. The agent has the correct account details. What would convince the bank that the customer wanted this money sent?</p></div>
+<aside><small>Illustrative request &nbsp; / &nbsp; 01</small><h2 style="color:var(--quince)">$5,000</h2><p>From &nbsp; · &nbsp; Maya’s checking account<br>To &nbsp; · &nbsp; Elm Street Builders<br>Requested by &nbsp; · &nbsp; Maya’s AI assistant</p><hr><p>“Maya asked me to pay this invoice.”</p><small>Source &nbsp; / &nbsp; The assistant</small></aside></section>
+<section><small><mark>01</mark> The decision</small><h2>What would change the bank’s answer?</h2>
+<p>Suppose Maya asked the assistant to <em>review</em> an invoice. Now suppose she asked it to <em>pay</em> the invoice. The bank could receive exactly the same request in either case. Even perfect information about Maya’s identity wouldn’t distinguish the two.</p>
+<p>The bank could ask Maya directly. A prompt in its app could show the amount and recipient and record her answer. For a single payment, that might be the simplest way to settle the question.</p>
+<p>What interests me is what happens when Maya already gave that approval somewhere else. Can the bank check what she agreed to without asking her again?</p>
+</section>
+<section id="payment"><small><mark>02</mark> Delegated authority</small><h2>Where did Maya give permission?</h2>
+<p>If Maya approved the payment inside the bank’s app, the bank has its own record. If she approved it through an outside assistant, the bank has to decide whose account of that approval it trusts.</p>
+<p><a href="https://dev.proof.com/docs/delegate-authority">Proof’s Delegate Authority</a> lets someone grant another party permission within defined limits. In this example, the useful attestation would link Maya’s approval to this agent, this recipient and this amount. The three scenarios below are my examples of how a bank might evaluate a request.</p>
+<figure><small>One payment · three ways to verify authority</small>
+<div id="cases" role="group" aria-label="Choose an agent"><button>Bank assistant</button><button>Partner agent</button><button>Independent agent</button></div>
+<div class="track" id="chain"></div><figcaption id="alternative" aria-live="polite"></figcaption></figure>
+<h3>What does the evidence establish?</h3>
+<p>Each case starts with a fraud alert. The example assumes the bank can verify the source of each approval and check that it’s still valid.</p>
+<div class="grid"><div>
+<label><input type="checkbox" checked> The bank verified the customer’s identity</label>
+<label><input type="checkbox" checked> The agent matches the one named in the approval</label>
+<label><input type="checkbox" checked> <span id="proofLabel" style="float:none"></span></label>
+<label><input type="checkbox" checked> The recipient matches</label>
+<label><input type="checkbox" checked> The amount is within the limit</label>
+<label><input type="checkbox" checked> Fraud signals are elevated</label>
+</div><aside aria-live="polite"><small>Illustrative bank policy</small><h3 id="decision"></h3><p id="why"></p></aside></div>
+<p>Suppose a scammer persuaded Maya to approve a fraudulent invoice. Every detail could match. The bank would know she authorized the payment and still have a reason to pause it.</p></section>
+<section><small><mark>03</mark> Reusable identity</small><h2>What if the bank has never met Maya?</h2>
+<p>Earlier, when Maya opened the account, the bank faced a different question. Another organization had already checked her ID. Could the bank rely on that work?</p>
+<p><a href="https://www.proof.com/id">Proof’s Digital ID</a> lets people reuse a verified identity within its network. Proof still uses a live face match. The potential saving here is quite specific. Maya might avoid photographing her license again.</p>
+<p>In this example the bank ordinarily asks for a photo. With a wallet, it has to assess the issuer, check the credential and establish that it belongs to Maya. If any of those checks fail, she may end up doing more work.</p>
+<figure>
+<small>Usual route</small>
+<div class="track"><div>Start application</div><div>Photograph ID</div><div>Check document</div><div>Remaining bank checks</div></div>
+<small>Wallet route</small>
+<div class="track" id="route"></div>
+<div id="paths" role="group" aria-label="Wallet outcome"><button>Accepted</button><button>Insufficient evidence</button><button>Wallet unavailable</button></div>
+<figcaption id="journey" aria-live="polite"></figcaption></figure>
+<h3>How might different teams judge the result?</h3><div id="tabs" role="group" aria-label="Choose a buyer perspective"><button aria-pressed="true">Digital</button><button aria-pressed="false">Risk</button><button aria-pressed="false">Compliance</button></div><div id="answer" aria-live="polite"></div>
+<p><b>What if the bank already skips the photo?</b> For those applicants, the savings from avoiding document capture are zero.</p></section>
+<section id="cost"><small><mark>04</mark> Cost model</small><h2>How often would reuse have to work?</h2><p>I’d want to know how often the people who have a usable credential are the same people the bank would otherwise ask for a photo. The example covers one month of applications that require a photo today. All figures are hypothetical.</p><div class="grid"><div>
+<label>Applications <span></span><input type="range" min="1000" max="100000" step="1000" value="20000"></label>
+<label>Present a usable credential <span></span><input type="range" value="25"></label>
+<label>Of those, skip ID capture <span></span><input type="range" value="60"></label>
+<label>Avoidable cost per check <span></span><input type="range" max="20" value="4"></label>
+<label>Added monthly costs <span></span><input type="range" max="50000" step="500" value="8000"></label></div>
+<aside><small>Monthly net savings</small><output id="net" aria-live="polite"></output><p id="math"></p><p>Savings depend on which costs go away when a check is skipped. Added costs can include vendor fees, failed attempts, support and a monthly share of integration costs.</p></aside></div>
+<figure><small>Monthly net savings · USD</small><h3 id="threshold"></h3>
+<svg id="plot" role="img"></svg>
+<figcaption>Share of applicants presenting a usable credential. The solid dot marks the selected estimate. An open ring marks break-even when reachable. Shading indicates losses. Other inputs stay fixed.</figcaption></figure>
+<p><b>Would more applicants fund an account?</b> A pilot could randomly offer the wallet option to some applicants while keeping the usual route available. Funded accounts per 1,000 starts would capture the effect of failed attempts too. Review time, exceptions and fraud losses could reveal costs the calculator misses.</p></section>
+<section><small><mark>05</mark> Customer research</small><h2>Where is a second check expensive?</h2>
+<p>I’d look first at cases where a bank calls a customer or sends an application to manual review. My hypothesis is that evidence from another organization is most valuable when it resolves the question behind that delay.</p>
+<p><b>For payments</b><br>When a reviewer called the customer, were they confirming the payment details or trying to find out whether someone had misled her? A signed approval could help with the first question. If most calls concern scams, I’d reconsider the case for fewer callbacks.</p>
+<p><b>For account opening</b><br>Among applicants asked to photograph an ID, how many already had a credential the bank could accept? If very few did, I’d look at whether a simpler photo upload could help more people.</p>
+<p>In both cases the customer might save time while the bank takes on integration, verification and support costs. I’d want to measure both sides before deciding which use case to pursue.</p></section></main>
+<footer><i class="register" aria-hidden="true"></i><b>Miguel Atienza · December 2026</b><p>Independent exploration based on public materials. The scenarios and estimates are hypothetical.</p><details><summary>Sources and scope</summary><p><a href="https://www.w3.org/TR/vc-data-model/">W3C credential roles</a> · <a href="https://www.fincen.gov/sites/default/files/guidance/finalciprule.pdf#page=10">FinCEN customer identification guidance</a> · <a href="https://www.proof.com/blog/proof-launches-portable-digital-identity-for-banks">Proof’s credential design</a> · <a href="https://www.proof.com/x401">x401</a></p>Proof also discusses <a href="https://www.proof.com/blog/can-an-ai-agent-pass-kyc-the-three-doors-banks-could-open-and-the-order-i-expect">possible uses of x401 in banking</a>. The article offers a forecast. It does not establish bank adoption.</details></footer>
+<script>
+const all=q=>Array.from(document.querySelectorAll(q)),put=(id,v)=>document.getElementById(id).textContent=v;
+const views=[['Where do applicants stop?','If the wallet fails to load, can applicants switch to a photo without starting over? Those failed attempts affect how many applicants ultimately fund an account.'],['What if someone else has the phone?','Two applicants present valid credentials. One shows signs of account takeover. The bank may still need to confirm who is using the phone.'],['Could a reviewer reconstruct the decision?','Would the retained record show who issued the credential, how identity was verified and how the bank handled any exceptions under its procedures?']];
+const buttons=all('#tabs button');buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.getElementById('answer').innerHTML='<h3>'+views[i][0]+'</h3><p>'+views[i][1]+'</p>'});buttons[0].click();
+const fmt=n=>n.toLocaleString('en-US'),money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+function update(){
+let [a,b,c,d,e]=all('[type=range]').map((x,i)=>{let n=+x.value;x.parentNode.querySelector('span').textContent=[fmt(n),n+'%',n+'%',money(n),money(n)][i];return n});
+let k=a*b*c/10000;put('net',money(k*d-e));put('math',fmt(k)+' avoided checks × '+money(d)+' less '+money(e)+' in added costs.');
+
+chart(a*c*d/100,e,b);
+const [person,agent,valid,recipient,limit,risk]=checks.map(x=>x.checked);
+const [name,evidence,label,description]=scenarios[current];
+put('proofLabel',label);put('alternative',description);
+let outcome=!person?['Verify identity','The identity of the person granting permission is unresolved.']:
+!valid?['Request approval','The bank lacks current approval for this payment.']:
+!agent?['Reject instruction','The presenting agent does not match the approval.']:
+!recipient?['Reject instruction','The named recipient differs from the approved recipient.']:
+!limit?['Reject instruction','The amount exceeds the approved limit.']:
+risk?['Review for fraud','The authority checks pass. A call through a trusted channel could help uncover a scam.']:
+['Continue to routine checks','The request fits the approval. Remaining bank controls still apply.'];
+put('decision',outcome[0]);put('why',outcome[1]);
+track('chain',[[person?'Verified customer':'Identity unresolved',person?'':'warn'],[name,agent?'':'warn'],[valid?evidence:'Approval needed',valid?'active':'warn'],[outcome[0],outcome[0].startsWith('Continue')?'active':'warn']]);
+}
+function track(id,items){document.getElementById(id).innerHTML=items.map(([t,c=''])=>'<div class="'+c+'">'+t+'</div>').join('')}
+function switcher(id,fn){
+ const group=all('#'+id+' button');
+ group.forEach((button,i)=>button.onclick=()=>{group.forEach(x=>x.setAttribute('aria-pressed',String(x===button)));fn(i)});
+ group[0].click()
+}
+function chart(gross,cost,rate){
+ const svg=document.getElementById('plot'),w=Math.max(270,svg.clientWidth||620),left=73,right=w-20;
+ const x=p=>left+(right-left)*p/100,high=Math.max(0,gross-cost),low=-cost;
+ const y=v=>24+168*(high-v)/(high-low||1),zero=y(0),net=gross*rate/100-cost;
+ const threshold=!cost?'No added cost to recover.':gross<cost?'Even 100% participation leaves a shortfall.':'Break-even at '+(100*cost/gross).toLocaleString('en-US',{maximumFractionDigits:2})+'% usable presentations.';
+ put('threshold',threshold);
+ svg.setAttribute('viewBox','0 0 '+w+' 231');
+ svg.setAttribute('aria-label',threshold+' At '+rate+'%, net savings are '+money(net)+'. At 100%, '+money(gross-cost)+'.');
+ const text=(a,b,t,anchor='end')=>'<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'" fill="#103E38" font-size="12">'+t+'</text>';
+ const line=(a,b,c,d,color,width=1)=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+color+'" stroke-width="'+width+'"/>';
+ let out='<rect x="'+left+'" y="'+zero+'" width="'+(right-left)+'" height="'+(192-zero)+'" fill="#FAB494" opacity=".35"/>';
+ for(const p of [0,25,50,75,100])out+=line(x(p),24,x(p),192,'#d1d6c9')+text(x(p),218,p+'%','middle');
+ out+=line(left,zero,right,zero,'#586961')+text(left-8,zero+4,'$0');
+ for(const v of [high,low])if(Math.abs(y(v)-zero)>16)out+=text(left-8,y(v)+4,money(v));
+ if(gross&&gross>=cost)out+='<circle cx="'+x(100*cost/gross)+'" cy="'+zero+'" r="8" fill="none" stroke="#A33D2C" stroke-width="2"/>';
+ svg.innerHTML=out+line(left,y(low),right,y(gross-cost),'#103E38',3)+line(x(rate),y(net),x(rate),192,'#514878')+'<circle cx="'+x(rate)+'" cy="'+y(net)+'" r="6" fill="#103E38" stroke="#C6EF91" stroke-width="3"/>';
+}
+const scenarios=[
+['Bank assistant','Bank approval record','The bank has a current in-app approval','The bank controls the assistant and records consent. If that record covers this payment, a separate credential adds work.'],
+['Partner agent','Scoped access token','The bank accepts a current, scoped partner token','The bank and partner already maintain an integration. Does the token cover this recipient and amount? A login alone leaves both questions open.'],
+['Independent agent','Signed mandate','The bank accepts a current, signed mandate','Without a prior integration, the bank could ask the customer to confirm in its app. A signed mandate could save that step if the bank accepts it as sufficient evidence.']];
+const checks=all('[type=checkbox]');
+let current=0;
+switcher('paths',i=>{
+ track('route',[['Start application'],[i===2?'Wallet unavailable':'Present credential',i===2?'warn':'active'],[i?'Capture and check ID':'Skip ID capture',i?'warn':'skip'],['Remaining bank checks']]);
+ put('journey',['The bank accepts the evidence. The customer skips the photo and the bank still verifies the credential.','The wallet works, but the evidence falls short. Maya completes both steps. Whether the bank pays twice depends on its contracts.','Maya still needs a photo. The failed wallet attempt adds time and may also add cost.'][i])
+});
+switcher('cases',i=>{current=i;checks.forEach(x=>x.checked=true);update()});
+all('input').forEach(x=>x.oninput=update);window.addEventListener('resize',update)
+</script></body></html>
