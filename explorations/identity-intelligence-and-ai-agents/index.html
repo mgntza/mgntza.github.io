@@ -1,0 +1,111 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Who knows enough to trust an AI agent? | Miguel Atienza</title><meta name="description" content="Three possible futures for delegation, reputation and the market for identity intelligence."><link rel="stylesheet" href="../../assets/tide.css"><style>.ma main,.ma header,.ma footer{max-width:1020px}
+.ma section,.ma section:last-child{padding:32px 0;background:none}
+.ma h1{max-width:21ch;font-size:clamp(43px,5.6vw,72px);text-wrap:balance}
+.ma h2{font-size:clamp(32px,3.6vw,46px);text-wrap:balance;margin:0 0 18px}
+.ma p{max-width:68ch;margin:14px 0 0;line-height:1.58}
+.ma .lead{font:normal clamp(22px,2.25vw,28px)/1.38 var(--serif);max-width:54ch}
+figure{margin:26px 0 0;background:var(--pine);color:var(--paper);padding:24px 4%}
+figure svg{max-width:650px;margin:auto}
+figcaption{font:normal 22px/1.25 var(--serif);color:var(--quince);text-align:center}
+.compare{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.compare div{padding:22px;background:#efefe7;border-top:2px solid #969c91}
+.ma h3{margin:0;font-size:26px;letter-spacing:-.025em}
+.ma .compare p{font-size:16px;line-height:1.45}
+.ma .end{border-left:4px solid #176356;padding-left:22px;font:normal 24px/1.4 var(--serif);max-width:52ch;margin-top:25px}
+@media(max-width:620px){.compare{grid-template-columns:1fr}.ma section{padding:24px 0}figure{padding:20px 2%}figcaption{font-size:19px}.ma .end{font-size:22px}}
+@media print{header{display:none!important}figure,.compare{break-inside:avoid;print-color-adjust:exact}h2{break-after:avoid}}
+
+.futures{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:24px 0 0}
+.futures article{padding:22px 18px}
+.assisted{--wash:var(--pool);--line:#55742a}
+.delegated{--wash:#d8ece9;--line:#176356}
+.autonomous{--wash:#e4e4ee;--line:var(--iris)}
+.futures article,tbody th[scope=rowgroup]{background:var(--wash);border-top:5px solid var(--line)}
+.ma .futures small{color:var(--line)}
+.ma .ref{font:600 12px var(--sans);vertical-align:super;text-decoration:none;padding:2px}
+.ma .sources{border-top:1px solid #a4a99d;line-height:1.55}
+.ma .sources h2{font-size:30px}
+.ma .sources ol{padding-left:20px;max-width:86ch}
+.sources li{padding:5px 0;scroll-margin:24px}
+.sources li:target{background:#e8ebdd}
+@media print{th,article{print-color-adjust:exact}}
+.ma .futures p{font-size:16px;line-height:1.45}
+.ma .futures h3{margin-top:7px}
+.ma .futures .question{padding-top:14px;border-top:1px solid #9ba99b;font:21px/1.22 var(--serif)}
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.42;margin:24px 0}
+th,td{padding:14px;text-align:left;vertical-align:top;border-bottom:1px solid #bbc5bb}
+thead th{background:var(--pine);color:var(--paper);font-size:14px}
+tbody th[scope=row]{width:23%}td:first-of-type{width:35%}
+th[scope=rowgroup]{background:var(--pool);font:22px var(--serif);padding-block:9px}
+@media(max-width:780px){.futures{grid-template-columns:1fr}.futures article{padding:18px}
+table,tbody,tr,td,th{display:block}thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+tbody th[scope=row],td:first-of-type{width:100%}tbody th[scope=row]{background:#103e38;color:white;padding:10px 14px}td{padding:10px 14px}td:before{content:attr(data-title);display:block;font-weight:bold;font-size:13px;color:#176356;margin-bottom:3px}}
+@media print{tr,article{break-inside:avoid}}
+</style></head>
+<body class="ma"><div class="mast"><span>Miguel Atienza</span><svg class="wave" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="180" height="64" viewBox="0 0 180 64">
+<rect width="180" height="64" fill="#103E38"/>
+<circle cx="120" cy="32" r="24" fill="#C6EF91"/>
+<path d="M0 64C60 64 48 10 108 42S159 45 180 31V64Z" fill="#EAF3CD"/>
+<path d="M22 64C91 64 99 28 180 21V64Z" fill="#102F2E"/>
+<g fill="none" stroke="#EAF3CD" stroke-width="1.2">
+<path id="a" d="M60 69C98 57 126 32 185 28"/>
+<path d="M78 70C109 57 141 35 185 35M92 72C119 59 148 42 185 42M109 73C131 62 158 49 185 49M128 73C151 62 170 56 185 56"/></g>
+</svg>
+</div><header><nav aria-label="Main"><a href="../../index.html">Home</a><a href="../../explorations/index.html" aria-current="location">Explorations</a><a href="../../about/index.html">About</a></nav><a href="https://www.linkedin.com/in/miguel-atienza">LinkedIn ↗</a></header>
+<main id="essay">
+<section><small>Economics of information &nbsp; / &nbsp; Miguel Atienza</small>
+<h1>Who knows enough to trust an AI agent?</h1>
+<p class="lead">I expect demand for identity intelligence to grow as AI agents take on more economic decisions. That forecast rests on the idea that agents will bring more people and institutions into contact with trading partners they have never dealt with before.</p>
+<p>By identity intelligence, I mean information that helps an organization establish who is acting, whose authority they have and what their past behavior suggests about the risk of the exchange.</p>
+<p>Whether that demand creates a market for independent providers depends on who has the information and who needs it.</p>
+</section>
+<section><h2>Three possible futures</h2>
+<p>How far people delegate decisions matters because it changes what others need to know before they act. These arrangements can coexist across industries and even within a single organization.</p>
+<div class="futures">
+<article class="assisted"><small>AI-assisted economy</small><h3>People decide</h3><p>Software gathers information and prepares a response. A person reviews it and acts.</p><p class="question">Did the request come from the person it appears to come from?</p></article>
+<article class="delegated"><small>Delegated economy</small><h3>Agents execute</h3><p>People set objectives and limits. An agent acts without asking for approval at every step.</p><p class="question">Did the person authorize this agent to take this action?</p></article>
+<article class="autonomous"><small>Autonomous economy</small><h3>Agents coordinate</h3><p>People set the rules. Agents choose trading partners and negotiate terms on their behalf.</p><p class="question">Has this trading partner kept its commitments to others?</p></article>
+</div>
+<p>In an experimental market for AI agents, researchers included past reputation among the factors agents could weigh when choosing a contractor.<a class="ref" href="#source1" aria-label="Source 1">[1]</a> An agent that selects a trading partner still needs permission to act, and the recipient still needs to know whose permission counts.</p></section><section><h2>What changes when someone delegates?</h2>
+<p>An institution may know a customer well and still be dealing with their AI agent for the first time. Its experience with the customer tells it little about the instructions the agent received.</p>
+<figure><figcaption>Three relationships behind one request</figcaption>
+<svg viewBox="0 0 480 284" role="img" aria-labelledby="maptitle mapdesc">
+<title id="maptitle">The customer, agent and institution</title>
+<desc id="mapdesc">The customer gives the agent instructions. The agent sends a request to the institution. The institution has a prior relationship with the customer.</desc>
+<g fill="none" stroke-width="2"><path stroke="#c6ef91" d="M78 213L196 59M284 59L402 213"/><path stroke="#f8f8ef" stroke-dasharray="5 5" d="M134 237H346"/></g>
+<g fill="#c6ef91"><path d="M193 63l-4 16-10-8zM407 220l-4-17-10 8z"/></g>
+<g fill="#f8f8ef"><rect x="174" y="19" width="132" height="46" rx="23"/><rect x="5" y="216" width="131" height="44" rx="22"/><rect x="344" y="216" width="131" height="44" rx="22"/></g>
+<g text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#103e38"><text x="240" y="49">AI agent</text><text x="70" y="245">Customer</text><text x="410" y="245">Institution</text></g>
+<g text-anchor="middle" fill="#f8f8ef" font-size="18"><text x="82" y="111">Instructions</text><text x="399" y="111">Request</text><text x="240" y="224">Prior dealings</text></g>
+</svg></figure>
+<p>The same software can serve many customers. To assess a request, the institution needs to know which customer granted the agent permission and whether that permission covers the action.<a class="ref" href="#source2" aria-label="Source 2">[2]</a></p>
+</section>
+<section><h2>How much can standards resolve?</h2>
+<p>A verifiable record can establish the scope of an agent’s permission. Whether the agent understood the customer’s instructions is a separate question.</p>
+<div class="compare"><div><h3>Uneven adoption</h3><p>One party can record the customer’s instructions while another has no way to verify them. The uncertainty concerns who authorized the action and what they allowed.</p></div>
+<div><h3>Adversarial behavior</h3><p>A person can authorize an action that harms someone else. Connecting an agent’s actions to the person or organization responsible can help establish accountability.<a class="ref" href="#source3" aria-label="Source 3">[3]</a></p></div></div>
+<p>These problems can coexist. Shared standards can help recipients verify permissions. Their effect on abuse also depends on how people adapt when they know their actions can be traced to them.</p>
+</section>
+<section><h2>Working backward from the buyer</h2>
+<p>For each future, start with the organization that bears the cost of a mistake. What decision would it pay to improve? The last column identifies what an outside provider would need to demonstrate today. Each buyer appears once for comparison, though several could face decisions across all three futures.</p>
+<table aria-label="Seven potential buyers grouped by future"><thead><tr><th scope="col">Potential buyer</th><th scope="col">Decision at stake</th><th scope="col">What to test today</th></tr></thead><tbody class="assisted"><tr><th scope="rowgroup" colspan="3">AI-assisted economy</th></tr><tr><th scope="row">Communications platforms</th><td data-title="Decision at stake">When should participants get an impersonation warning?</td><td data-title="What to test today">Can detection across services catch impersonation that call records miss without increasing false warnings?</td></tr>
+<tr><th scope="row">Enterprise security teams</th><td data-title="Decision at stake">Which systems and data should people and AI agents be able to access, and when should that access change?<a class="ref" href="#source4" aria-label="Source 4">[4]</a></td><td data-title="What to test today">Do reports of compromise from other organizations reveal risky access that internal activity logs miss?</td></tr>
+</tbody><tbody class="delegated"><tr><th scope="rowgroup" colspan="3">Delegated economy</th></tr><tr><th scope="row">Agent developers and operators</th><td data-title="Decision at stake">Which services may an agent use on a customer’s behalf?</td><td data-title="What to test today">Can independent records establish who operates an unfamiliar service and whether its ownership has changed?</td></tr>
+<tr><th scope="row">Payment networks and processors</th><td data-title="Decision at stake">Which authorized payments need further review?</td><td data-title="What to test today">Does the recipient’s history elsewhere predict disputes beyond what the processor’s own records reveal?</td></tr>
+</tbody><tbody class="autonomous"><tr><th scope="rowgroup" colspan="3">Autonomous economy</th></tr><tr><th scope="row">Platforms that coordinate agents</th><td data-title="Decision at stake">When should the platform restrict an agent’s activity?</td><td data-title="What to test today">Can it connect abuse across platforms to the responsible operator without penalizing others who use the same software?</td></tr>
+<tr><th scope="row">Marketplaces</th><td data-title="Decision at stake">Which groups of accounts are manipulating the market?</td><td data-title="What to test today">Do links across markets expose coordinated behavior before it becomes visible in local orders and disputes?</td></tr>
+<tr><th scope="row">Insurers</th><td data-title="Decision at stake">How should they price exposure to losses from automated decisions?</td><td data-title="What to test today">Do verified outcomes across organizations improve loss estimates beyond the insurer’s own claims history?</td></tr>
+</tbody></table>
+<p>These buyers can overlap. A platform could purchase verification on behalf of its developers. Demand for verification can grow while purchasing decisions concentrate in fewer hands.</p>
+</section><section><h2>Who can see what others miss?</h2>
+<p>Repeated dealings give an institution a history it can use to judge a new request. Reputation systems help strangers draw on other people’s experience by collecting feedback about earlier interactions.<a class="ref" href="#source5" aria-label="Source 5">[5]</a></p>
+<p>An agent provider may have access to the instructions a customer gave. The institution receiving the request may know whether it led to a dispute or a loss. When both can share those records, a network can look for patterns that preceded losses across institutions.</p>
+<p>The distinction matters because many people can use the same software. A history attached to an agent provider may tell us very little about the person behind a particular request. The network’s usefulness depends on its ability to connect outcomes to the right participant.</p>
+<p>Where a platform already observes both the instructions and the outcomes, it has less reason to buy that information elsewhere. Where the evidence is spread across institutions, an independent provider has a stronger case if it can show that the additional information improves decisions enough to justify its cost.</p>
+<p class="end">The market for independent identity intelligence depends on how often agents bring unfamiliar parties together and how much those parties can learn from one another’s experience before they have to act.</p>
+</section></main><footer class="sources"><h2>Sources and interpretation</h2><p>The three futures, the buyer comparisons and the forecast for independent providers are my interpretation. The work below informs the argument. Demand for outside intelligence remains an open question.</p><ol><li id="source1">Xuan Liu, Haoyang Shang and Haojian Jin, <a href="https://arxiv.org/abs/2604.06688v3">Diagon: A Programmable Testbed for AI-Agent Cognitive Labor Markets</a> (2026, preprint). The authors study how agents choose contractors in a controlled market for delegated work.</li>
+<li id="source2">Tobin South and colleagues, <a href="https://proceedings.mlr.press/v267/south25a.html">Position: AI Agents Need Authenticated Delegation</a> (ICML, 2025). The authors propose ways to verify who delegated authority to an agent and which actions that authority covers.</li>
+<li id="source3">Alan Chan and colleagues, <a href="https://arxiv.org/abs/2501.10114">Infrastructure for AI Agents</a> (2025, accepted by TMLR). The authors discuss how to attribute actions to agents and their users.</li>
+<li id="source4">National Institute of Standards and Technology, <a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf">Zero Trust Architecture</a> (2020, section 2.1). NIST describes how identity, device state and behavior inform access decisions for each resource. Applying this framework to AI agents is my interpretation.</li>
+<li id="source5">Paul Resnick and colleagues, <a href="https://cs.uwaterloo.ca/~klarson/teaching/F04-886/papers/p45-resnick.pdf">Reputation Systems</a> (2000). The authors explain how records of earlier interactions help strangers decide whom to trust.</li>
+</ol></footer><nav class="related" aria-label="Explore further"><a href="../../explorations/index.html">← All explorations</a><div><small>Related exploration</small><a href="../../explorations/identity-and-authority/index.html">Who approved this payment? →</a></div></nav></body></html>

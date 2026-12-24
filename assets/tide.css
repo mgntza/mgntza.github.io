@@ -58,3 +58,19 @@ figcaption,.note{font-size:15px;margin-top:12px}
 .ma .feature a{font-weight:bold}
 .ma .writing p{padding:12px 0;border-bottom:1px solid #b8c6ac}
 @media(max-width:720px){.ma .grid{grid-template-columns:1fr;gap:24px}.ma header nav{width:100%;justify-content:space-between}}
+
+.ma .collection{padding-top:32px}
+.ma .collection>p{font-size:20px;max-width:55ch;margin-bottom:40px}
+.collection article{display:grid;grid-template-columns:25% 1fr;gap:6%;padding:36px 0;border-top:1px solid #a4a99d}
+.collection article small{margin-top:7px}
+.ma .collection h2{margin:0;font-size:clamp(30px,3.4vw,46px);text-wrap:balance}
+.collection h2 a{text-decoration:none}
+.collection h2 a:after{content:" ↗";font-size:.65em;color:#176356}
+.collection h2 a:hover,.collection h2 a:focus-visible{text-decoration:underline}
+.collection article p{margin-bottom:0}
+.ma .feature-links,.ma .related{display:flex;gap:18px 32px;flex-wrap:wrap}
+.ma .related{max-width:1020px;padding:22px 5% 40px;margin:auto;justify-content:space-between;border-top:1px solid #a4a99d}
+.ma .related small{display:block;margin-bottom:6px}
+@media(max-width:680px){.collection article{grid-template-columns:1fr;gap:12px;padding:26px 0}.ma .collection{padding-top:18px}}
+@media print{.related{display:none!important}}
+@media(max-width:410px){.ma .intro h1{font-size:8.8vw}.ma .collection h1{font-size:12vw}}
